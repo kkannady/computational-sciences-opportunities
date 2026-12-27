@@ -39,7 +39,7 @@ with sync_playwright() as p:
     if total == 0: raise RuntimeError('No results: leaving the previous list in place for review')
     found = {}
     while True:
-        links = page.locator('h3 a[href*="/job/"]')
+        links = page.locator('a[data-ph-at-id="job-link"]')
         links.first.wait_for(timeout=30000)
         page_ids = []
         for a in links.all():
