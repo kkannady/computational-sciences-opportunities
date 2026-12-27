@@ -62,7 +62,7 @@ with sync_playwright() as p:
         previous_url = page.url
         next_button.click()
         page.wait_for_url(lambda url: str(url) != previous_url, timeout=30000)
-        page.wait_for_function("id => !Array.from(document.querySelectorAll('h3 a[href*=\"/job/\"]')).some(a => a.href.includes(id))", arg=page_ids[0], timeout=30000)
+        page.wait_for_function("id => !Array.from(document.querySelectorAll('a[data-ph-at-id=\"job-link\"]')).some(a => a.href.includes(id))", arg=page_ids[0], timeout=30000)
     browser.close()
 
 roles = sorted(found.values(), key=lambda r:r['req'], reverse=True)
