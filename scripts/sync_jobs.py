@@ -59,9 +59,9 @@ with sync_playwright() as p:
         if len(found) > total or not page_ids: raise RuntimeError('Unexpected result count')
         next_button = page.get_by_role('button', name='View next page')
         if not next_button.count() or not next_button.is_enabled(): raise RuntimeError(f'Pagination ended at {len(found)} of {total} jobs')
-        previous_url = page.url
-        next_button.click()
-        page.wait_for_url(lambda url: str(url) != previous_url, timeout=30000)
+        next_url = next_button.get_attribute('href')
+        if not next_url: raise RuntimeError('Next page link missing')
+        page.goto(urljoin(SEARCH, next_url), wait_until='domcontentloaded', timeout=90000)
         page.wait_for_function("id => !Array.from(document.querySelectorAll('a[data-ph-at-id=\"job-link\"]')).some(a => a.href.includes(id))", arg=page_ids[0], timeout=30000)
     browser.close()
 
