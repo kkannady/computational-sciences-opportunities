@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 11 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync_jobs.py'
+      - '.github/workflows/sync-jobs.yml'
   pull_request:
     paths:
       - 'scripts/sync_jobs.py'
