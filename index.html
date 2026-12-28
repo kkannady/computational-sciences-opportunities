@@ -49,6 +49,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .science-feature .science-visual{width:100%;max-width:none}
 .science-feature .science-visual img{width:100%;height:clamp(240px,30vw,400px);aspect-ratio:auto;object-fit:cover;object-position:center}
 @media(max-width:600px){.hero-art,.science-feature .science-visual{width:100%;max-width:none}.hero-art img,.science-feature .science-visual img{height:auto;aspect-ratio:16/9;object-fit:cover}.hero .wrap{gap:26px}}
+/* Recruiter introduction spans the section; connection card follows below. */
+.recruiter-grid{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.recruiter-grid .contactcard{grid-column:1 / -1;width:100%;min-width:0}
+@media(max-width:600px){.recruiter-grid{grid-template-columns:1fr}.recruiter-grid .contactcard{grid-column:1}}
 </style>
 <script src="config.js"></script>
 </head>
